@@ -69,7 +69,7 @@ with sync_playwright() as pw:
   p.locator('#routeProfile').select_option('reference_full');settle();go('ch01','data')
   p.locator('#runTestsBtn').click();p.wait_for_function("document.querySelector('#testSummary').textContent.includes('recovery checks passed')")
   summary=p.locator('#testSummary').inner_text();print(summary,flush=True)
-  ck('built-in harness',summary.startswith('18/18'))
+  ck('built-in harness',summary.startswith('19/19') and p.locator('#testResults .test-row').count()==19 and p.locator('#testResults .test-fail').count()==0 and p.locator('#testResults .test-pass').count()==19)
   with p.expect_download() as d:p.locator('#exportFull').click()
   saved=json.loads(Path(d.value.path()).read_text())
   ck('typed record preservation',saved['foundation_ledger']['ch01']['carry_forward']=='Synthetic historical carry' and saved['intervention_bridge_notes']['intC']['carry_forward']=='Synthetic bridge carry' and saved['laboratory_application_records']['lab01']['present_task']=='Synthetic lab task')
