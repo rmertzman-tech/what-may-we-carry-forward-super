@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapbook Chapter 4 — Reason Inside an Inherited World</title><style>
+:root{
+  --paper:#f5f2eb;--card:#fffdf9;--ink:#26231f;--muted:#675f56;--line:#d8d0c4;
+  --history:#edf4f5;--student:#f4eff7;--accent:#395e6b;--accent2:#65517b;
+  --warning:#fff3d7;--success:#edf6ea;--source:#e7f1f5;--critic:#f8e8e5;--reply:#eaf5e8;
+  --analyst:#eee9f5;--bridge:#f7eedf;--shadow:0 9px 26px rgba(40,34,28,.075);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(#faf8f3,#eeebe4);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}header{background:linear-gradient(135deg,#e8f1f3,#f1ebf5);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.55fr .8fr;gap:18px;padding-top:25px;padding-bottom:22px}.card,section,nav{background:rgba(255,253,249,.985);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.card,section{padding:21px}
+h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:7px 0}.eyebrow,.kicker,.phase-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.065em;font-weight:850;color:#34535e}.tagline{font-size:1.08rem}.pill,.owner{display:inline-block;border-radius:999px;padding:4px 8px;font-size:.8rem;font-weight:800;margin:2px}.pill{border:1px solid #bdc9ce;background:#fafcfd}.owner.source{background:var(--source);color:#254f60}.owner.critic{background:var(--critic);color:#743b33}.owner.reply{background:var(--reply);color:#315d2f}.owner.analyst{background:var(--analyst);color:#513f68}.owner.bridge{background:var(--bridge);color:#73551f}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;padding-top:18px;padding-bottom:32px}nav{padding:16px;position:sticky;top:10px;align-self:start}.toc{list-style:none;padding:0;margin:10px 0}.toc li{margin:7px 0}.toc a{text-decoration:none;color:#34535e;font-weight:760;font-size:.91rem}.bar{height:10px;background:#e4ddd1;border-radius:99px;overflow:hidden}.bar div{height:100%;width:0;background:var(--accent)}.small{font-size:.9rem;color:var(--muted)}
+.phase-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.phase-num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.history-panel,.student-panel{border:1px solid var(--line);border-radius:14px;padding:15px}.history-panel{background:var(--history)}.student-panel{background:var(--student)}.history-panel h3,.student-panel h3{margin-top:0}.column-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:900;margin-bottom:5px}.history-panel .column-label{color:#2a5665}.student-panel .column-label{color:#5a436e}
+.callout,.warning,.success,.snapshot,.sourcebox{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.callout{background:#edf4f5;border-left:5px solid var(--accent)}.warning{background:var(--warning);border-left:5px solid #896000}.success{background:var(--success);border-left:5px solid #4c7d46}.sourcebox{background:#fff}.snapshot{white-space:pre-wrap;background:#f8f5ed;border-style:dashed;font:13px/1.45 ui-monospace,monospace}.hidden{display:none!important}
+label{display:block;font-weight:780;margin:11px 0 5px}textarea,select,input[type=text]{width:100%;font:inherit;border:1px solid #bdb5a8;border-radius:10px;background:#fff;padding:9px 10px}textarea{min-height:82px;resize:vertical}.optional{font-weight:600;color:var(--muted);font-size:.85rem}.required-mark{color:#8b3d2f;font-weight:900}
+.native-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.native-card,.stage-card,.assembly-node{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px}.native-card h3,.stage-card h3,.assembly-node h3{margin-top:0}.sequence{display:grid;grid-template-columns:1fr;gap:12px}.stage-card{position:relative;border-left:4px solid #9cb7c0}.stage-card::after{content:"↓";position:absolute;left:50%;bottom:-20px;font-size:1.05rem;color:#85796c}.stage-card:last-child::after{display:none}.assembly-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:9px;align-items:stretch}.assembly-arrow{display:flex;align-items:center;font-size:1.4rem;color:#7b7064}.response-stack{display:grid;gap:9px}.mini-response{border:1px solid #d5cddc;border-radius:12px;background:#fff;padding:11px}.mini-response label{margin-top:0}.compact{min-height:68px}
+.ledger-reference{display:grid;grid-template-columns:1fr;gap:8px}.ledger-row{padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}.ledger-row strong{color:#34535e}.ledger-status{font-weight:800;color:#34535e}.output{min-height:310px;font:13px/1.45 ui-monospace,monospace}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:inherit;font-weight:800;border:1px solid #34535e;border-radius:999px;background:var(--accent);color:#fff;padding:8px 13px;cursor:pointer}button.secondary{background:#fff;color:#34535e}button.danger{background:#7b3b2e;border-color:#7b3b2e}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d29d37;outline-offset:2px}
+footer{text-align:center;color:var(--muted);padding:22px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.stage-card::after{display:none}.native-grid{grid-template-columns:1fr}.assembly-flow{grid-template-columns:1fr}.assembly-arrow{transform:rotate(90deg);justify-content:center}}
+@media(max-width:860px){.hero,.layout,.split{grid-template-columns:1fr}nav{position:static}}
+@media print{nav,.buttons,.screen-only{display:none!important}body{background:#fff}.card,section{box-shadow:none}.split{grid-template-columns:1fr 1fr}section{break-inside:avoid}.history-panel,.student-panel{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* MAPBOOK-4 mobile containment lock: prevent long historical/source content from forcing grid tracks wider than the viewport. */
+@media(max-width:860px){
+  .hero,.layout,.split{grid-template-columns:minmax(0,1fr)}
+  .layout>*,main,nav,section,.history-panel,.student-panel{min-width:0}
+  .owner,.pill,.small,p,li{overflow-wrap:anywhere}
+}
+
+
+/* MAPBOOK-4 long-token lock: technical relation labels may wrap rather than widen cards. */
+.ledger-row,.native-card,.stage-card,.assembly-node,.sourcebox{min-width:0;overflow-wrap:anywhere;word-break:normal}
+
+
+/* MAPBOOK-5 Intervention C embedded Historical Bridge */
+.intervention-c{border:2px solid #83aeb8;background:#eef7f8}
+.intervention-c .intervention-banner{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.intervention-c .c-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.intervention-c .c-step{background:#fff;border:1px solid #bad0d5;border-radius:12px;padding:11px;min-width:0;overflow-wrap:anywhere}
+.intervention-c .c-student{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:860px){.intervention-c .c-flow,.intervention-c .c-student{grid-template-columns:minmax(0,1fr)}}
+</style><style id="super3-integration-style">.super3-return-bar{position:relative;z-index:999;background:#243f47;color:#fff;padding:8px 14px;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}.super3-return-bar a{color:#fff;text-decoration:underline;font-weight:800}.super3-return-bar span{opacity:.86;margin-left:8px}.super3-return-bar button{margin-left:10px;border:1px solid #fff;border-radius:999px;background:#fff;color:#243f47;padding:5px 9px;font:700 12px system-ui;cursor:pointer}</style></head><body><div class="super3-return-bar"><a href="../index.html#node=ch04&amp;tab=inquire">← Return to the Philosophical Mapbook</a><button type="button" id="super3ExportBtn">Export for SUPER (.json)</button><span>Use export/import if your browser isolates local file storage.</span></div>
+<header><div class="wrap hero"><div class="card"><div class="eyebrow">The Philosophical Mapbook · MAPBOOK-2 Production Prototype · Chapter 4</div><h1>Reason Inside an Inherited World</h1><p class="tagline">Augustine, Transmission, Aquinas, and the Authority of What We Receive</p><span class="pill">Historical Assembly / Source-Role Map</span><span class="pill">Native topology: Inheritance → mediation → reconstruction</span><span class="pill">16 core responses</span></div><div class="card"><h2>Chapter task</h2><p><strong>What can reason do when none of us begins from nowhere, and what does an inherited source license here?</strong></p><p class="small">Historical reconstruction stays on the left; your working map stays on the right. You are responsible for reconstruction and licensing discipline, not for agreeing with the philosopher.</p><label for="workMode">How are you using this Mapbook?</label><select id="workMode"><option value="individual">Individual</option><option value="discussion">Individual first, then discussion/group comparison</option></select></div></div></header>
+<div class="wrap layout"><nav aria-label="Mapbook chapter navigation"><strong>Chapter 4 progress</strong><div class="bar"><div id="barFill"></div></div><div id="progressText" class="small" aria-live="polite"></div><div id="mapAStatus" class="warning">First Map not yet preserved</div><ol class="toc"><li><a href="#first">1. First Map</a></li><li><a href="#owner">2. Source / Owner</a></li><li><a href="#native">3. Native Inquiry</a></li><li><a href="#intervention-c">3C. Historical Bridge C</a></li><li><a href="#pressure">4. Pressure Test / REOPEN</a></li><li><a href="#foundation">5. Foundation Ledger</a></li><li><a href="#return">6. Student Return</a></li></ol><div class="buttons"><button class="danger" id="clearBtn">Clear local work</button></div><p class="small">Autosaves locally. No external libraries or network calls.</p></nav><main>
+<section id="first"><div class="phase-head"><div><div class="kicker">1 · FIRST MAP</div><p class="small">Preserve a pre-instruction map rather than silently rewriting it later.</p></div><div class="phase-num" aria-hidden="true">1</div></div><div class="split"><div class="history-panel"><div class="column-label">Historical map</div><h3>What this chapter inherits</h3><p>Part I ends with ancient philosophies still active as public resources. Chapter 4 asks how those resources remain available, change roles, and enter new religious, linguistic, and institutional task spaces.</p><div class="callout"><strong>Task:</strong> What can reason do when none of us begins from nowhere, and what does an inherited source license here?</div><div class="warning"><strong>First Map rule:</strong> your starting answer is evidence about where inquiry began, not a final verdict.</div></div><div class="student-panel"><div class="column-label">Your map</div><label for="first_problem">In your own words, what problem is this chapter trying to solve? <span class="required-mark" aria-label="required">*</span></label><textarea id="first_problem" class="" data-required="true"></textarea><label for="first_answer">Before the reconstruction, what answer or approach seems plausible? <span class="required-mark" aria-label="required">*</span></label><textarea id="first_answer" class="" data-required="true"></textarea><label for="first_limit">What can you not yet responsibly conclude? <span class="required-mark" aria-label="required">*</span></label><textarea id="first_limit" class="" data-required="true"></textarea> <label for="first_support">What would count as a good reason for your first answer? <span class="optional">optional</span></label><textarea id="first_support" class="compact"></textarea><div class="buttons"><button id="preserveBtn">Preserve First Map</button><button class="secondary" id="resetMapABtn">Reset First Map for technical error</button></div><div id="mapASnapshot" class="snapshot hidden"></div></div></div></section>
+<section id="owner"><div class="phase-head"><div><div class="kicker">2 · SOURCE / OWNER</div><p class="small">Keep historical voice, later mediation, analysis, and student judgment from collapsing into one speaker.</p></div><div class="phase-num" aria-hidden="true">2</div></div><div class="split"><div class="history-panel"><div class="column-label">Historical map</div><h3>Ownership discipline</h3><p>A source can be ancient, translated, commented upon, institutionally authorized, or re-used in a new task. Those are different historical relations.</p><p><span class="owner source">SOURCE</span> historical source · <span class="owner critic">CRITIC</span> historical objection · <span class="owner reply">REPLY</span> documented response · <span class="owner analyst">ANALYST</span> chapter/Mapbook reconstruction</p></div><div class="student-panel"><div class="column-label">Your map</div><label for="owner_response">If a claim in this chapter seems too strong, whose source or historical layer should you return to, and why? <span class="required-mark" aria-label="required">*</span></label><textarea id="owner_response" class="" data-required="true"></textarea></div></div></section>
+<section id="native"><div class="phase-head"><div><div class="kicker">3 · NATIVE INQUIRY</div><p class="small">The common shell stops here and lets the chapter take its own form: Inheritance → mediation → reconstruction.</p></div><div class="phase-num" aria-hidden="true">3</div></div><div class="split"><div class="history-panel"><div class="column-label">Historical map · assembly</div><div class="assembly-flow"><article class="assembly-node"><h3>Augustine</h3><span class="owner source">SOURCE / HISTORICAL DOING</span><p><strong>Historical layer:</strong> Academic skepticism, Platonist resources, Christian revelation, will, evil, grace, memory, and time enter a new task space.</p><p><strong>Licensing seam:</strong> Inward certainty is a local anti-skeptical achievement, not a complete external-world epistemology or proof of Christianity.</p></article><div class="assembly-arrow" aria-hidden="true">→</div><article class="assembly-node"><h3>Bridge C — Transmission Is a Doing</h3><span class="owner bridge">HISTORICAL BRIDGE</span><p><strong>Historical layer:</strong> Greek materials move through copying, Syriac/Arabic/Persian/Jewish/Hebrew/Latin translation, original philosophy, commentary, teaching, controversy, and institutions.</p><p><strong>Licensing seam:</strong> Translation is governed transformation, not teleportation; historical connection ≠ doctrinal identity.</p></article><div class="assembly-arrow" aria-hidden="true">→</div><article class="assembly-node"><h3>Aquinas</h3><span class="owner source">SOURCE / HISTORICAL DOING</span><p><strong>Historical layer:</strong> Aquinas works inside a world transformed by Aristotle in translation, Avicenna, Averroes, Latin Christian inheritance, university disputation, scripture, law, and institutional practice.</p><p><strong>Licensing seam:</strong> A philosophical demonstration licenses only what its premises and bridges establish; a first cause is not automatically the whole of Christian theology.</p></article></div></div><div class="student-panel"><div class="column-label">Your map · source-role transformation</div><div class="response-stack"><div class="mini-response"><label for="native_1">What is Augustine asking inherited sources to do here, and what do they not settle automatically? <span class="required-mark" aria-label="required">*</span></label><textarea id="native_1" class="compact" data-required="true"></textarea></div><div class="mini-response"><label for="native_2">What changes as a source moves through translation, commentary, curriculum, or institutional use? <span class="required-mark" aria-label="required">*</span></label><textarea id="native_2" class="compact" data-required="true"></textarea></div><div class="mini-response"><label for="native_3">What can philosophical demonstration do in Aquinas’s task space, and what further claims still need new bridges? <span class="required-mark" aria-label="required">*</span></label><textarea id="native_3" class="compact" data-required="true"></textarea></div><div class="mini-response"><label for="native_4">Why would a direct “Augustine → Aquinas” relay-race diagram be historically misleading? <span class="required-mark" aria-label="required">*</span></label><textarea id="native_4" class="compact" data-required="true"></textarea></div></div></div></div></section>
+
+<section id="intervention-c" class="intervention-c">
+<div class="phase-head"><div><div class="kicker">INTERVENTION C · HISTORICAL BRIDGE</div><p class="small">Embedded inside Chapter 4 because transmission helps constitute the field Aquinas inherits.</p></div><div class="phase-num" aria-hidden="true">C</div></div>
+<div class="intervention-banner"><span class="owner bridge">HISTORICAL BRIDGE</span><span class="pill">Transmission Is a Doing</span><span class="pill">Not a detachable comparison window</span></div>
+<div class="split">
+<div class="history-panel">
+<h3>Do not skip this arrow</h3>
+<div class="callout"><strong>Why here:</strong> Aquinas does not inherit an untouched Aristotle directly across nine centuries. Texts survive through copying, translation, commentary, reconstruction, teaching, and institutions. Those transformations help constitute the philosophical world Aquinas can inherit.</div>
+<div class="c-flow">
+<div class="c-step"><strong>1 · Source artifact</strong><br>Greek texts and late-antique commentarial materials exist as public artifacts that must physically and linguistically survive.</div>
+<div class="c-step"><strong>2 · Translation</strong><br>Greek → Syriac/Arabic and later Arabic/Greek → Hebrew/Latin routes create receiving-language vocabularies. Translation is governed transformation, not teleportation.</div>
+<div class="c-step"><strong>3 · Reconstruction / commentary</strong><br>Al-Farabi, Avicenna, Maimonides, Averroes and others do new philosophical work. Commentary can preserve and transform at once.</div>
+<div class="c-step"><strong>4 · Institutional sedimentation</strong><br>Curricula, universities, disputation, authorities, and repeated teaching select what later readers can readily inherit.</div>
+</div>
+<div class="warning"><strong>Relation discipline:</strong> documented historical transmission and transformation ≠ doctrinal identity. Aristotle's Greek text ≠ Averroes's reconstruction ≠ a Latin reader's map of Averroes ≠ a later textbook's “Averroism.”</div>
+<div class="bridge-note"><strong>I still cannot conclude:</strong> continuity of transmission does not imply identity of meaning across every stage.</div>
+</div>
+<div class="student-panel">
+<div class="column-label">Your Historical Bridge note</div>
+<div class="c-student">
+<div><label for="c_artifact">What has to survive as a public artifact before later influence is even possible?</label><textarea id="c_artifact" class="compact"></textarea></div>
+<div><label for="c_translation">What can translation make newly available—and what can change in the receiving vocabulary?</label><textarea id="c_translation" class="compact"></textarea></div>
+<div><label for="c_reconstruction">Why are commentary and reconstruction new philosophical Doings rather than neutral delivery?</label><textarea id="c_reconstruction" class="compact"></textarea></div>
+<div><label for="c_institution">How can curriculum or institution shape what later thinkers inherit without making the inherited material true?</label><textarea id="c_institution" class="compact"></textarea></div>
+</div>
+<div class="buttons"><button id="saveCBridgeBtn">Save Historical Bridge C Note</button></div><div id="cBridgeStatus" class="small" aria-live="polite"></div>
+</div>
+</div>
+<div class="success"><strong>Return to Chapter 4:</strong> the translated and reconstructed philosophical field is now in place; Aquinas enters a crowded inherited room rather than a direct conversation with Aristotle alone.</div>
+</section>
+
+<section id="pressure"><div class="phase-head"><div><div class="kicker">4 · PRESSURE TEST / REOPEN</div><p class="small">Pressure is local. Reopen the dependent claim without pretending the entire inquiry disappears.</p></div><div class="phase-num" aria-hidden="true">4</div></div><div class="split"><div class="history-panel"><div class="column-label">Historical map</div><h3>Pressure on the current map</h3><div class="sourcebox">The pressure test is source-role migration. Preservation, translation, commentary, curriculum, and institutional uptake can change what a source can do in a later inquiry without making the inherited claim true merely because it survived.</div><p><strong>Guiding pressure question:</strong> Choose one inherited source or concept. What changed in its role as it moved through the chapter, and what standing did not automatically travel with it?</p></div><div class="student-panel"><div class="column-label">Your map</div><label for="pressure_exposes">What exactly does this pressure test expose or put under strain? <span class="required-mark" aria-label="required">*</span></label><textarea id="pressure_exposes" class="" data-required="true"></textarea><label for="pressure_selective">What can remain in play, and what specifically should be reopened, narrowed, or compared again? <span class="required-mark" aria-label="required">*</span></label><textarea id="pressure_selective" class="" data-required="true"></textarea></div></div></section>
+<section id="foundation"><div class="phase-head"><div><div class="kicker">5 · FOUNDATION LEDGER</div><p class="small">Record what becomes philosophically available without turning historical inheritance into present truth.</p></div><div class="phase-num" aria-hidden="true">5</div></div><div class="split"><div class="history-panel"><div class="column-label">Historical map · chapter reference</div><div class="ledger-reference"><div class="ledger-row"><strong>This chapter adds:</strong><br>Faith/reason as task-sensitive; mediation and transmission as philosophical Doings; scholastic disputation; natural-law architecture; source-role discipline.</div><div class="ledger-row"><strong>Still open:</strong><br>Inherited authority does not settle truth; philosophical demonstration of one claim does not automatically establish every theological claim.</div><div class="ledger-row"><strong>Historical handoff:</strong><br>Early-modern thinkers inherit an already dense intellectual machine and begin making method and public authority themselves objects of reconstruction.</div></div></div><div class="student-panel"><div class="column-label">Your cumulative ledger</div><label for="ledger_before">Before this chapter, philosophy in our course could already ask / do… <span class="required-mark" aria-label="required">*</span></label><textarea id="ledger_before" class="compact" data-required="true"></textarea><label for="ledger_adds">This chapter adds a new distinction, method, problem, practice, or capacity… <span class="required-mark" aria-label="required">*</span></label><textarea id="ledger_adds" class="compact" data-required="true"></textarea><label for="ledger_open">But it still does not solve… <span class="required-mark" aria-label="required">*</span></label><textarea id="ledger_open" class="compact" data-required="true"></textarea><label for="ledger_next">So the next inquiry inherits… <span class="required-mark" aria-label="required">*</span></label><textarea id="ledger_next" class="compact" data-required="true"></textarea><div class="buttons"><button id="saveLedgerBtn">Save to shared Foundation Ledger</button></div><div id="ledgerStatus" class="small ledger-status" aria-live="polite"></div></div></div></section>
+<section id="return"><div class="phase-head"><div><div class="kicker">6 · STUDENT RETURN</div><p class="small">Return to your preserved First Map without forced agreement or conversion.</p></div><div class="phase-num" aria-hidden="true">6</div></div><div id="returnSnapshot" class="snapshot hidden"></div><div class="split"><div class="history-panel"><div class="column-label">Historical map</div><h3>What may be carried forward?</h3><p>A chapter can earn a new problem, distinction, practice, method, or provisional result without closing the philosophical question.</p><div class="warning"><strong>Task-local closure ≠ truth.</strong> Preserve a live limit or reopening condition.</div></div><div class="student-panel"><div class="column-label">Your map</div><label for="return_carry_limit">What can you carry forward from this chapter, and what do you still cannot conclude? <span class="required-mark" aria-label="required">*</span></label><textarea id="return_carry_limit" class="" data-required="true"></textarea><label for="return_change_reopen">What changed from your First Map, and what evidence, argument, source correction, or context would make you REOPEN again? <span class="required-mark" aria-label="required">*</span></label><textarea id="return_change_reopen" class="" data-required="true"></textarea></div></div><div id="validation" class="callout" aria-live="polite">Generate the standardized chapter record when ready.</div><div class="buttons"><button id="generateBtn">Generate chapter record</button><button class="secondary" id="copyBtn">Copy record</button><button class="secondary" id="downloadBtn">Download record</button></div><label for="output">Mapbook chapter record</label><textarea id="output" class="output" readonly></textarea></section>
+</main></div><footer>The Philosophical Mapbook · MAPBOOK-2 · Chapter 4 · common governance / native topology</footer><script>
+(()=>{
+'use strict';
+const CH=4;
+const VERSION='MAPBOOK-2';
+const TITLE="Reason Inside an Inherited World";
+const KEY=`ph_mapbook2_ch${CH}_v1`;
+const MAPA=`ph_mapbook2_ch${CH}_mapA_v1`;
+const LEDGER='philosophical_mapbook_foundation_v1';
+const el=id=>document.getElementById(id), qa=s=>[...document.querySelectorAll(s)];
+const fields=qa('textarea,select,input[type=text]');
+const required=qa('[data-required="true"]');
+const val=id=>{const e=el(id);return e?(e.value||'').trim():''};
+const filled=e=>(e.value||'').trim().length>0;
+function collect(){const d={};fields.forEach(e=>d[e.id]=e.value);d.workMode=el('workMode').value;return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){} updateProgress()}
+function updateProgress(){const done=required.filter(filled).length;const pct=required.length?Math.round(100*done/required.length):0;el('barFill').style.width=pct+'%';el('progressText').textContent=`${done} of ${required.length} core responses completed.`}
+function mapAText(s){return `FIRST MAP — preserved ${s.when}\nProblem as I see it: ${s.problem}\nFirst approach: ${s.answer}\nWhat I cannot yet conclude: ${s.limit}`}
+function loadMapA(){try{const s=JSON.parse(localStorage.getItem(MAPA)||'null');if(!s)return;['first_problem','first_answer','first_limit'].forEach(id=>el(id).disabled=true);['mapASnapshot','returnSnapshot'].forEach(id=>{el(id).textContent=mapAText(s);el(id).classList.remove('hidden')});el('mapAStatus').textContent='First Map preserved';el('mapAStatus').className='success'}catch(e){}}
+function saveLedger(){let ledger={};try{ledger=JSON.parse(localStorage.getItem(LEDGER)||'{}')}catch(e){};ledger[String(CH)]={chapter:CH,title:"Reason Inside an Inherited World",before:val('ledger_before'),adds:val('ledger_adds'),open:val('ledger_open'),next:val('ledger_next'),updated:new Date().toISOString()};try{localStorage.setItem(LEDGER,JSON.stringify(ledger));el('ledgerStatus').textContent='Foundation Ledger saved to the shared Mapbook ledger.'}catch(e){el('ledgerStatus').textContent='Foundation Ledger is complete in this chapter record; shared browser storage was unavailable.'}}
+function loadLedger(){try{const ledger=JSON.parse(localStorage.getItem(LEDGER)||'{}'),s=ledger[String(CH)];if(!s)return;[['ledger_before','before'],['ledger_adds','adds'],['ledger_open','open'],['ledger_next','next']].forEach(([id,k])=>{if(!val(id))el(id).value=s[k]||''});el('ledgerStatus').textContent='A saved Foundation Ledger entry for this chapter was restored.'}catch(e){}}
+fields.forEach(e=>{e.addEventListener('input',save);e.addEventListener('change',save)});
+el('workMode').addEventListener('change',save);
+el('preserveBtn').onclick=()=>{const ids=['first_problem','first_answer','first_limit'];if(ids.some(id=>!val(id))){alert('Complete the three First Map responses before preserving it.');return}const s={when:new Date().toLocaleString(),problem:val('first_problem'),answer:val('first_answer'),limit:val('first_limit')};try{localStorage.setItem(MAPA,JSON.stringify(s))}catch(e){};save();loadMapA()};
+el('resetMapABtn').onclick=()=>{if(!confirm('Reset the preserved First Map only for a technical correction?'))return;try{localStorage.removeItem(MAPA)}catch(e){};['first_problem','first_answer','first_limit'].forEach(id=>el(id).disabled=false);['mapASnapshot','returnSnapshot'].forEach(id=>el(id).classList.add('hidden'));el('mapAStatus').textContent='First Map not yet preserved';el('mapAStatus').className='warning'};
+el('saveLedgerBtn').onclick=()=>{const ids=['ledger_before','ledger_adds','ledger_open','ledger_next'];if(ids.some(id=>!val(id))){alert('Complete all four Foundation Ledger fields before saving the shared ledger entry.');return}saveLedger();save()};
+function sec(t,pairs){let s='\n'+t+'\n'+'='.repeat(t.length)+'\n';pairs.forEach(([a,b])=>s+=`${a}:
+${b||'[not completed]'}
+
+`);return s}
+function output(){let ma=null;try{ma=JSON.parse(localStorage.getItem(MAPA)||'null')}catch(e){};let o=`THE PHILOSOPHICAL MAPBOOK — CHAPTER ${CH}
+${TITLE}
+Version: ${VERSION}
+`;
+o+=sec('1. FIRST MAP',[['Preserved First Map',ma?mapAText(ma):'[not preserved]']]);
+o+=sec('2. SOURCE / OWNER',[['Source-return / provenance note',val('owner_response')]]);
+o+=sec('3. NATIVE INQUIRY',[['Native response 1',val('native_1')],['Native response 2',val('native_2')],['Native response 3',val('native_3')],['Native response 4',val('native_4')]]);
+o+=sec('4. PRESSURE TEST / REOPEN',[['What the pressure exposes',val('pressure_exposes')],['What remains / what reopens',val('pressure_selective')]]);
+o+=sec('5. FOUNDATION LEDGER',[['Before this chapter',val('ledger_before')],['This chapter adds',val('ledger_adds')],['Still unresolved',val('ledger_open')],['Next inquiry inherits',val('ledger_next')]]);
+o+=sec('6. STUDENT RETURN',[['Carry forward / still cannot conclude',val('return_carry_limit')],['What changed / REOPEN condition',val('return_change_reopen')]]);return o}
+el('generateBtn').onclick=()=>{const miss=required.filter(e=>!filled(e)).length;el('validation').textContent=miss?`Draft generated; ${miss} core response(s) remain.`:'All 16 core responses are complete.';el('output').value=output();save()};
+el('copyBtn').onclick=async()=>{if(!el('output').value)el('output').value=output();try{await navigator.clipboard.writeText(el('output').value);el('validation').textContent='Chapter record copied.'}catch(e){el('output').select();document.execCommand('copy')}};
+el('downloadBtn').onclick=()=>{if(!el('output').value)el('output').value=output();const blob=new Blob([el('output').value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PHIL-HIST-MAPBOOK-CH${String(CH).padStart(2,'0')}.txt`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)};
+el('clearBtn').onclick=()=>{if(confirm(`Clear all Chapter ${CH} Mapbook work stored in this browser?`)){try{localStorage.removeItem(KEY);localStorage.removeItem(MAPA)}catch(e){};location.reload()}};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');fields.forEach(e=>{if(e.id in d)e.value=d[e.id]});if(d.workMode)el('workMode').value=d.workMode}catch(e){};loadLedger();loadMapA();updateProgress()}load();
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const STORE='philosophical_mapbook_interventions_v1';
+const PAGE='ph_mapbook5_intervention_C_v1';
+const ids=['c_artifact','c_translation','c_reconstruction','c_institution'];
+const el=id=>document.getElementById(id), memory=new Map();
+function ok(kind){try{const s=window[kind],k='__c__';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
+const L=ok('localStorage'),S=ok('sessionStorage');
+function set(k,v){if(L)try{localStorage.setItem(k,v);return 'local'}catch(e){}if(S)try{sessionStorage.setItem(k,v);return 'session'}catch(e){}memory.set(k,v);return 'memory'}
+function get(k){if(L)try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}if(S)try{const v=sessionStorage.getItem(k);if(v!==null)return v}catch(e){}return memory.get(k)||null}
+function note(){const d={id:'C',title:'Transmission Is a Doing',updated:new Date().toISOString()};ids.forEach(id=>d[id]=el(id).value.trim());return d}
+function savePage(){set(PAGE,JSON.stringify(note()))}
+ids.forEach(id=>el(id).addEventListener('input',savePage));
+try{const d=JSON.parse(get(PAGE)||'{}');ids.forEach(id=>{if(d[id])el(id).value=d[id]})}catch(e){}
+el('saveCBridgeBtn').onclick=()=>{
+ let all={};try{all=JSON.parse(get(STORE)||'{}')}catch(e){}
+ all.C=note();const mode=set(STORE,JSON.stringify(all));savePage();
+ el('cBridgeStatus').textContent='Historical Bridge C Note saved.'+(mode==='local'?'':' Copy/download the chapter record before leaving this tab if persistence is blocked.');
+};
+const gen=el('generateBtn');
+gen.addEventListener('click',()=>setTimeout(()=>{
+ const o=el('output');if(!o||!o.value)return;
+ o.value += `\nINTERVENTION C — HISTORICAL BRIDGE\n===================================\nSource artifact:\n${el('c_artifact').value.trim()||'[not completed]'}\n\nTranslation:\n${el('c_translation').value.trim()||'[not completed]'}\n\nReconstruction / commentary:\n${el('c_reconstruction').value.trim()||'[not completed]'}\n\nInstitutional sedimentation:\n${el('c_institution').value.trim()||'[not completed]'}\n`;
+},0));
+})();
+</script>
+
+
+<script id="super3-exchange-script">
+(()=>{
+'use strict';
+const SUPER3_NODE="ch04";
+const parse=v=>{try{return JSON.parse(v)}catch(_){return v}};
+const safeStorage=name=>{try{return window[name]||null}catch(_){return null}};
+function candidatesFrom(storage){
+ const out=[]; if(!storage)return out;
+ try{for(let i=0;i<storage.length;i++){const key=storage.key(i);if(!key)continue;const low=key.toLowerCase();if(!(low.includes('mapbook')||low.includes('philosophical_mapbook')))continue;out.push({key,value:parse(storage.getItem(key))})}}catch(_){}
+ return out
+}
+function fields(){
+ const d={};
+ document.querySelectorAll('textarea,select,input[type="text"]').forEach(e=>{if(e.id&&e.id!=='output')d[e.id]=e.value});
+ return d
+}
+const b=document.getElementById('super3ExportBtn');
+if(b)b.addEventListener('click',()=>{
+ const seen=new Set(),all=[];
+ for(const c of [...candidatesFrom(safeStorage('localStorage')),...candidatesFrom(safeStorage('sessionStorage'))]){if(!seen.has(c.key)){seen.add(c.key);all.push(c)}}
+ const payload={schema:'PHIL-HIST-NATIVE-EXCHANGE-1',exchange_version:'1.0.0',node_id:SUPER3_NODE,exported_at:new Date().toISOString(),page_fields:fields(),storage_candidates:all};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=`${SUPER3_NODE}-native-for-SUPER.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),250);
+});
+})();
+</script>
+</body></html>

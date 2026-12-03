@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intervention D — Persons in Relation</title><style>
+:root{
+ --bg:#f5f2eb;--panel:#fffdfa;--ink:#25211d;--muted:#6b6359;--line:#d8d0c3;
+ --window:#7a5735;--windowSoft:#f7efe3;--bridge:#315f6d;--bridgeSoft:#eaf3f4;
+ --student:#f4eff7;--good:#edf6ea;--warn:#fff3d7;--shadow:0 9px 24px rgba(45,38,28,.08);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#f8f6f0,#ece9e2)}
+header{background:linear-gradient(135deg,#f6ecdf,#edf3f4);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.45fr .85fr;gap:18px;padding-top:25px;padding-bottom:22px}
+.card,section,nav{background:rgba(255,253,250,.98);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.card,section{padding:21px}
+.eyebrow,.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.065em;font-weight:850;color:#654727}
+h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:7px 0}h2,h3{color:#3d5963}.tagline{font-size:1.08rem}
+.badge,.pill,.owner{display:inline-block;border-radius:999px;padding:4px 8px;font-size:.8rem;font-weight:800;margin:2px}
+.badge.window{background:#f0dfca;color:#69461f;border:1px solid #d1b18b}.badge.bridge{background:#dfeff1;color:#234d59;border:1px solid #9dc0c7}.pill{border:1px solid #c9c0b6;background:#fbfaf7}
+.owner.source{background:#e6f0f4;color:#2d5361}.owner.analyst{background:#eee8f4;color:#55406c}.owner.relation{background:#f4eadb;color:#735125}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px;padding:18px 0 30px}nav{padding:15px;position:sticky;top:9px;align-self:start}.toc{list-style:none;padding:0}.toc li{margin:7px 0}.toc a{text-decoration:none;color:#3d5963;font-weight:760;font-size:.91rem}
+.bar{height:10px;background:#e4ddd1;border-radius:99px;overflow:hidden}.bar div{height:100%;width:0;background:var(--window)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}.history,.student{border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.history{background:#f8f4ed}.student{background:var(--student)}
+.callout,.warning,.success,.sourcebox,.bridge-note{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.callout{background:var(--windowSoft);border-left:5px solid var(--window)}.warning{background:var(--warn);border-left:5px solid #8a6000}.success{background:var(--good);border-left:5px solid #4c7a47}.sourcebox{background:white}.bridge-note{background:var(--bridgeSoft);border-left:5px solid var(--bridge)}
+.native-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.native-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:white;min-width:0;overflow-wrap:anywhere}.native-card h3{margin-top:0}
+label{display:block;font-weight:780;margin:11px 0 5px}textarea,select{width:100%;font:inherit;border:1px solid #bbb3a7;border-radius:10px;background:white;padding:9px 10px}textarea{min-height:80px;resize:vertical}.compact{min-height:66px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button,.button-link{border:1px solid #4a5960;border-radius:999px;background:#4c6570;color:white;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}.secondary{background:white!important;color:#3d5963!important}.danger{background:#7a3b2e!important}
+.small{font-size:.9rem;color:var(--muted)}.output{min-height:270px;font:13px/1.45 ui-monospace,monospace}.route{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:13px;background:#f8f5ee;border:1px solid var(--line);border-radius:12px}.route strong{margin-right:auto}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:860px){.hero,.layout,.split,.native-grid{grid-template-columns:minmax(0,1fr)}nav{position:static}.layout>*,main,nav,section,.history,.student{min-width:0}.owner,.pill,.small,p,li{overflow-wrap:anywhere}}
+</style><style id="super3-integration-style">.super3-return-bar{position:relative;z-index:999;background:#243f47;color:#fff;padding:8px 14px;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}.super3-return-bar a{color:#fff;text-decoration:underline;font-weight:800}.super3-return-bar span{opacity:.86;margin-left:8px}.super3-return-bar button{margin-left:10px;border:1px solid #fff;border-radius:999px;background:#fff;color:#243f47;padding:5px 9px;font:700 12px system-ui;cursor:pointer}</style></head><body><div class="super3-return-bar"><a href="../index.html#node=intD&amp;tab=inquire">← Return to the Philosophical Mapbook</a><button type="button" id="super3ExportBtn">Export for SUPER (.json)</button><span>Use export/import if your browser isolates local file storage.</span></div>
+<header><div class="wrap hero"><div class="card"><div class="eyebrow">The Philosophical Mapbook · MAPBOOK-5 Historical Intervention</div><h1>Persons in Relation</h1><p class="tagline">Personhood, Coloniality, Care, Ecological Worlds, and the Limits of the Isolated Self</p><span class="badge window">INTERVENTION D · INQUIRY WINDOW</span><span class="pill">Widen the map, then return</span></div>
+<div class="card"><h2>Why the book widens here</h2><p>Chapter 13 has made the inquirer socially situated. This window asks a further question: what changes if relationship, care, colonial history, community, and ecological connection are not merely conditions surrounding an already completed individual, but part of what persons, powers, and responsibilities become?</p><div class="route"><a class="button-link secondary" href="PHIL-HIST-MAPBOOK-CH13_DuBois_Beauvoir.html">Back to Chapter 13</a><a class="button-link" href="PHIL-HIST-MAPBOOK-CH14_You_Are_Here.html">Continue to Chapter 14</a></div></div></div></header>
+<div class="wrap layout"><nav><strong>Intervention D</strong><div class="bar"><div id="barFill"></div></div><div id="progressText" class="small"></div><ol class="toc"><li><a href="#widen">1. Why widen here?</a></li><li><a href="#owner">2. Source / Owner</a></li><li><a href="#native">3. Native encounters</a></li><li><a href="#relation">4. Relation discipline</a></li><li><a href="#return">5. Return to spine</a></li></ol><div id="storageStatus" class="small"></div><div class="buttons"><button class="danger" id="clearBtn">Clear local work</button></div></nav><main>
+<section id="widen"><div class="kicker">1 · WHY WIDEN HERE?</div><div class="split"><div class="history"><h3>Intervention task</h3><div class="callout"><strong>What changes when relation is not something added to an already completed individual, but part of what persons, powers, responsibilities, and worlds are?</strong></div><p>Chapter 13 has made the inquirer socially situated. This window asks a further question: what changes if relationship, care, colonial history, community, and ecological connection are not merely conditions surrounding an already completed individual, but part of what persons, powers, and responsibilities become?</p></div><div class="student"><label for="widen_note">What assumption, default vocabulary, or narrowing of the main spine would become harder to notice if this intervention were skipped? *</label><textarea id="widen_note" data-required="true"></textarea></div></div></section>
+<section id="owner"><div class="kicker">2 · SOURCE / OWNER</div><div class="split"><div class="history"><h3>Provenance first</h3><div class="sourcebox">The four encounters do not form one school or one global 'relational worldview.' Menkiti/Gyekye, Quijano/Lugones, Tronto, and Whyte belong to distinct debates and histories. Most cross-module relations are pedagogical parallels. Lugones explicitly inherits and revises Quijano; Menkiti/Gyekye form a documented internal debate.</div></div><div class="student"><label for="owner_note">What source-ownership or historical-relation distinction matters most before comparison begins? *</label><textarea id="owner_note" data-required="true"></textarea></div></div></section>
+<section id="native"><div class="kicker">3 · NATIVE ENCOUNTERS</div><div class="split"><div class="history"><div class="native-grid"><article class="native-card"><h3>Menkiti / Gyekye — relational personhood</h3><p>Menkiti emphasizes community and achieved moral personhood; Gyekye defends moderate communitarianism while retaining prior human moral standing and the possibility of criticizing inherited community.</p><p><strong>Claim ceiling:</strong> social constitution → unlimited communal authority is not automatic.</p></article><article class="native-card"><h3>Quijano / Lugones — coloniality</h3><p>Colonial categories can outlive formal colonial rule in labor, institutions, knowledge, race, and gender. Lugones inherits and criticizes Quijano by reconstructing coloniality of gender and decolonial feminism.</p><p><strong>Claim ceiling:</strong> historical formation under domination → present invalidity is not automatic.</p></article><article class="native-card"><h3>Tronto — care as political practice</h3><p>Care involves noticing need, assuming responsibility, competent work, and responsiveness; institutions distribute care burdens and can hide them.</p><p><strong>Claim ceiling:</strong> perceived need → authority to decide for another is not automatic; good intention ≠ good care.</p></article><article class="native-card"><h3>Whyte — ecological and political relation</h3><p>Climate vulnerability can be historically assembled through colonization, treaty relations, land disruption, knowledge, trust, consent, reciprocity, and kinship.</p><p><strong>Claim ceiling:</strong> ecological relation/kinship → determinate policy verdict is not automatic; Indigenous knowledge ≠ homogeneous Indigenous belief.</p></article></div></div><div class="student"><h3>Your four encounter notes</h3><label for="native_1">What does the Menkiti/Gyekye debate make visible about social formation, personhood, and the standing to criticize one&#x27;s community? *</label><textarea id="native_1" class="compact" data-required="true"></textarea><label for="native_2">What does coloniality add to a map that treats colonialism as simply a completed historical period? *</label><textarea id="native_2" class="compact" data-required="true"></textarea><label for="native_3">How does Tronto change the ethical field when care is treated as distributed labor and political responsibility rather than private kindness? *</label><textarea id="native_3" class="compact" data-required="true"></textarea><label for="native_4">What does Whyte&#x27;s relational climate-justice map add beyond a purely technical description of environmental risk? *</label><textarea id="native_4" class="compact" data-required="true"></textarea></div></div></section>
+<section id="relation"><div class="kicker">4 · RELATION DISCIPLINE / REOPEN</div><div class="split"><div class="history"><h3>Relation discipline</h3><div class="bridge-note"><strong>Same vocabulary ≠ same concept; similar philosophical pressure ≠ shared lineage. Use comparison without laundering pedagogical parallels into historical influence.</strong></div><div class="warning"><strong>I still cannot conclude:</strong> Do not conclude one African theory of personhood, automatic invalidity from colonial origin, caregiver sovereignty from perceived need, one Indigenous worldview, or a determinate policy simply from ecological interdependence.</div></div><div class="student"><label for="relation_note">What comparison or relation is useful here, and what kind of relation would be too strong? *</label><textarea id="relation_note" data-required="true"></textarea><label for="ceiling_note">What can you still not responsibly conclude after this intervention? *</label><textarea id="ceiling_note" data-required="true"></textarea></div></div></section>
+<section id="return"><div class="kicker">5 · RETURN TO THE SPINE</div><div class="split"><div class="history"><h3>What changes in the main history</h3><div class="success">Situated agency has become relational plurality; Chapter 14 now asks how plural maps, expertise, standing, and authority can cooperate without prior worldview convergence.</div><p class="small">Interventions do not create extra numbered Foundation-Ledger rows. They save a separate Bridge Note so the main 14-chapter ledger remains stable.</p></div><div class="student"><label for="return_note">What should the next numbered chapter now inherit from this widened map? *</label><textarea id="return_note" data-required="true"></textarea><div class="buttons"><button id="saveBridgeBtn">Save Intervention Bridge Note</button></div><div id="bridgeStatus" class="small"></div></div></div><div id="validation" class="callout">Generate the intervention record when ready.</div><div class="buttons"><button id="generateBtn">Generate record</button><button class="secondary" id="copyBtn">Copy</button><button class="secondary" id="downloadBtn">Download</button></div><label for="output">Intervention record</label><textarea id="output" class="output" readonly></textarea><div class="route"><strong>Return to the numbered spine</strong><a class="button-link secondary" href="PHIL-HIST-MAPBOOK-CH13_DuBois_Beauvoir.html">Back to Chapter 13</a><a class="button-link" href="PHIL-HIST-MAPBOOK-CH14_You_Are_Here.html">Continue to Chapter 14</a></div></section>
+</main></div><footer>The Philosophical Mapbook · MAPBOOK-5 · Intervention D · Inquiry Window</footer><script>
+(()=>{
+'use strict';
+const ID="D", TITLE="Persons in Relation";
+const KEY='philosophical_mapbook_interventions_v1';
+const PAGE=`ph_mapbook5_intervention_${ID}_v1`;
+const memory=new Map();
+const el=id=>document.getElementById(id), qa=s=>[...document.querySelectorAll(s)];
+const fields=qa('textarea,select'), req=qa('[data-required="true"]');
+function available(kind){try{const s=window[kind],k='__mb5__';s.setItem(k,'1');s.removeItem(k);return true}catch(e){return false}}
+const localOK=available('localStorage'), sessionOK=available('sessionStorage');
+function setRaw(k,v){if(localOK){try{localStorage.setItem(k,v);return 'local'}catch(e){}}if(sessionOK){try{sessionStorage.setItem(k,v);return 'session'}catch(e){}}memory.set(k,v);return 'memory'}
+function getRaw(k){if(localOK){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}}if(sessionOK){try{const v=sessionStorage.getItem(k);if(v!==null)return v}catch(e){}}return memory.has(k)?memory.get(k):null}
+function val(id){return (el(id)?.value||'').trim()}
+function collect(){const d={};fields.forEach(x=>d[x.id]=x.value);d.updated=new Date().toISOString();return d}
+function savePage(){const mode=setRaw(PAGE,JSON.stringify(collect()));status(mode);progress();return mode}
+function status(mode){const s=el('storageStatus');if(!s)return;const m=mode||(localOK?'local':sessionOK?'session':'memory');s.textContent=m==='local'?'Saving is available in this browser.':m==='session'?'Persistent storage is blocked; work is saved for this tab. Copy or download before closing it.':'Browser storage is blocked; work is safe only while this page remains open. Copy or download before leaving.'}
+function progress(){const n=req.filter(x=>(x.value||'').trim()).length;el('barFill').style.width=(req.length?Math.round(n*100/req.length):0)+'%';el('progressText').textContent=`${n} of ${req.length} intervention responses completed.`}
+function load(){try{const d=JSON.parse(getRaw(PAGE)||'{}');fields.forEach(x=>{if(x.id in d)x.value=d[x.id]})}catch(e){}status();progress()}
+fields.forEach(x=>{x.addEventListener('input',savePage);x.addEventListener('change',savePage)});
+
+function bridgeNote(){return {
+ id:ID,title:TITLE,
+ widens:val('widen_note'),
+ provenance:val('owner_note'),
+ native:[1,2,3,4].map(i=>val('native_'+i)),
+ relation:val('relation_note'),
+ cannot_conclude:val('ceiling_note'),
+ return_to_spine:val('return_note'),
+ updated:new Date().toISOString()
+}}
+
+function saveBridge(){
+ let all={};try{all=JSON.parse(getRaw(KEY)||'{}')}catch(e){}
+ all[ID]=bridgeNote();
+ const mode=setRaw(KEY,JSON.stringify(all));
+ el('bridgeStatus').textContent='Intervention Bridge Note saved.'+(mode==='local'?'':' Remember to copy/download before leaving this tab.');
+ savePage();
+}
+
+function section(t,pairs){let o='\n'+t+'\n'+'='.repeat(t.length)+'\n';pairs.forEach(([a,b])=>o+=a+':\n'+(b||'[not completed]')+'\n\n');return o}
+function output(){
+ let o=`THE PHILOSOPHICAL MAPBOOK — INTERVENTION ${ID}\n${TITLE}\n`;
+ o+=section('WHY THE MAP WIDENS HERE',[['What assumption/problem the window interrupts',val('widen_note')]]);
+ o+=section('SOURCE / OWNER',[['Provenance note',val('owner_note')]]);
+ o+=section('NATIVE ENCOUNTERS',[[1,val('native_1')],[2,val('native_2')],[3,val('native_3')],[4,val('native_4')]].map(x=>['Encounter '+x[0],x[1]]));
+ o+=section('RELATION DISCIPLINE',[['Comparison / relation discipline',val('relation_note')],['What I still cannot conclude',val('ceiling_note')]]);
+ o+=section('RETURN TO THE SPINE',[['What the main history now inherits',val('return_note')]]);
+ return o
+}
+el('saveBridgeBtn').onclick=()=>{if(req.some(x=>!(x.value||'').trim())){alert('Complete all intervention responses before saving the Bridge Note.');return}saveBridge()};
+el('generateBtn').onclick=()=>{const m=req.filter(x=>!(x.value||'').trim()).length;el('validation').textContent=m?`Draft generated; ${m} intervention response(s) remain.`:'Intervention record complete.';el('output').value=output();savePage()};
+el('copyBtn').onclick=async()=>{if(!el('output').value)el('output').value=output();try{await navigator.clipboard.writeText(el('output').value);el('validation').textContent='Copied.'}catch(e){el('output').select();document.execCommand('copy')}};
+el('downloadBtn').onclick=()=>{if(!el('output').value)el('output').value=output();const b=new Blob([el('output').value],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`PHIL-HIST-INTERVENTION-${ID}.txt`;a.click();URL.revokeObjectURL(u)};
+el('clearBtn').onclick=()=>{if(confirm('Clear this intervention work from the current browser/session?')){if(localOK)try{localStorage.removeItem(PAGE)}catch(e){};if(sessionOK)try{sessionStorage.removeItem(PAGE)}catch(e){};memory.delete(PAGE);location.reload()}};
+load();
+})();
+</script>
+<script id="super3-exchange-script">
+(()=>{
+'use strict';
+const SUPER3_NODE="intD";
+const parse=v=>{try{return JSON.parse(v)}catch(_){return v}};
+const safeStorage=name=>{try{return window[name]||null}catch(_){return null}};
+function candidatesFrom(storage){
+ const out=[]; if(!storage)return out;
+ try{for(let i=0;i<storage.length;i++){const key=storage.key(i);if(!key)continue;const low=key.toLowerCase();if(!(low.includes('mapbook')||low.includes('philosophical_mapbook')))continue;out.push({key,value:parse(storage.getItem(key))})}}catch(_){}
+ return out
+}
+function fields(){
+ const d={};
+ document.querySelectorAll('textarea,select,input[type="text"]').forEach(e=>{if(e.id&&e.id!=='output')d[e.id]=e.value});
+ return d
+}
+const b=document.getElementById('super3ExportBtn');
+if(b)b.addEventListener('click',()=>{
+ const seen=new Set(),all=[];
+ for(const c of [...candidatesFrom(safeStorage('localStorage')),...candidatesFrom(safeStorage('sessionStorage'))]){if(!seen.has(c.key)){seen.add(c.key);all.push(c)}}
+ const payload={schema:'PHIL-HIST-NATIVE-EXCHANGE-1',exchange_version:'1.0.0',node_id:SUPER3_NODE,exported_at:new Date().toISOString(),page_fields:fields(),storage_candidates:all};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=`${SUPER3_NODE}-native-for-SUPER.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),250);
+});
+})();
+</script>
+</body></html>
